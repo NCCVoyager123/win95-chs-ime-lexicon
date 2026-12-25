@@ -1,0 +1,35 @@
+MIT License (applies ONLY to the original scripts and original written analysis authored for this repository)
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+
+Scope and third-party rights notice:
+
+原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。
+
+This license does NOT cover Microsoft Windows 95, its input method modules,
+data tables, help files, configuration files, or any other Microsoft software
+or data. No such binaries or original configuration files are included in this
+repository. The decoded text tables under data/ represent research analysis
+outputs derived from the author's own legally obtained media for study and
+reference only; all rights in the original software and underlying data remain
+with Microsoft Corporation and their respective owners.

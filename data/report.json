@@ -1,0 +1,263 @@
+{
+  "sources": {
+    "winpho.mb": {
+      "sha256": "74bde2bd520d08a869173f7bff01d5ddec10c60626ec8280ee2f4bfcf9cddc0a",
+      "bytes": 583858
+    },
+    "wincha.mb": {
+      "sha256": "a43e13973333d2fffc928a98a7eb7f4200810c2b4239bc8c6394020a635443cc",
+      "bytes": 539570
+    },
+    "winpho.ime": {
+      "sha256": "21dcbe8201cebb218ddee924e0b2357e760a39b174703fcca102de6e675893f9"
+    },
+    "wincha.ime": {
+      "sha256": "4901f075bc4859671bedade560999cb80cda9593191dd152b70485ed0dd3a9d2"
+    }
+  },
+  "ime_inf_layouts": {
+    "E00B0804": {
+      "layout_text": "繁体注音输入法",
+      "ime_file": "WINPHO.IME",
+      "mb_file": "WINPHO.MB"
+    },
+    "E00A0804": {
+      "layout_text": "繁体仓颉输入法",
+      "ime_file": "WINCHA.IME",
+      "mb_file": "WINCHA.MB"
+    }
+  },
+  "winpho": {
+    "mb_name_gbk": "繁体注音",
+    "code_slot_width": 6,
+    "key_group_count": 41,
+    "key_alphabet": ",-./0123456789;abcdefghijklmnopqrstuvwxyz",
+    "sections": [
+      {
+        "field0": 40076,
+        "id": 1,
+        "start": 140,
+        "size": 184,
+        "end": 324
+      },
+      {
+        "field0": 325,
+        "id": 2,
+        "start": 324,
+        "size": 300,
+        "end": 624
+      },
+      {
+        "field0": 626,
+        "id": 3,
+        "start": 624,
+        "size": 3032,
+        "end": 3656
+      },
+      {
+        "field0": 3659,
+        "id": 4,
+        "start": 3656,
+        "size": 143640,
+        "end": 147296
+      },
+      {
+        "field0": 147300,
+        "id": 5,
+        "start": 147296,
+        "size": 0,
+        "end": 147296
+      },
+      {
+        "field0": 147301,
+        "id": 6,
+        "start": 147296,
+        "size": 13908,
+        "end": 161204
+      },
+      {
+        "field0": 161210,
+        "id": 7,
+        "start": 161204,
+        "size": 422654,
+        "end": 583858
+      }
+    ],
+    "key_to_zhuyin_symbol": {
+      "1": "ㄅ",
+      "q": "ㄆ",
+      "a": "ㄇ",
+      "z": "ㄈ",
+      "2": "ㄉ",
+      "w": "ㄊ",
+      "s": "ㄋ",
+      "x": "ㄌ",
+      "e": "ㄍ",
+      "d": "ㄎ",
+      "c": "ㄏ",
+      "r": "ㄐ",
+      "f": "ㄑ",
+      "v": "ㄒ",
+      "5": "ㄓ",
+      "t": "ㄔ",
+      "g": "ㄕ",
+      "b": "ㄖ",
+      "y": "ㄗ",
+      "h": "ㄘ",
+      "n": "ㄙ",
+      "u": "ㄧ",
+      "j": "ㄨ",
+      "m": "ㄩ",
+      "8": "ㄚ",
+      "i": "ㄛ",
+      "k": "ㄜ",
+      ",": "ㄝ",
+      "9": "ㄞ",
+      "o": "ㄟ",
+      "l": "ㄠ",
+      ".": "ㄡ",
+      "0": "ㄢ",
+      "p": "ㄣ",
+      ";": "ㄤ",
+      "/": "ㄥ",
+      "-": "ㄦ"
+    },
+    "key_to_tone": {
+      "6": "ˊ",
+      "3": "ˇ",
+      "4": "ˋ",
+      "7": "˙"
+    },
+    "stats": {
+      "total_sec7_records": 40076,
+      "phrase_records": 25933,
+      "phrase_unique_words": 25909,
+      "single_char_records": 14143,
+      "single_char_unique_strings": 13097,
+      "single_char_unique_han_chars": 13060,
+      "phrase_reconstructed_ok": 25933,
+      "phrase_zhuyin_uniquely_determined": 23028
+    }
+  },
+  "wincha": {
+    "mb_name_gbk": "繁体仓颉",
+    "code_slot_width": 5,
+    "key_group_count": 26,
+    "key_alphabet": "abcdefghijklmnopqrstuvwxyz",
+    "sections": [
+      {
+        "field0": 38986,
+        "id": 1,
+        "start": 140,
+        "size": 184,
+        "end": 324
+      },
+      {
+        "field0": 325,
+        "id": 2,
+        "start": 324,
+        "size": 300,
+        "end": 624
+      },
+      {
+        "field0": 626,
+        "id": 3,
+        "start": 624,
+        "size": 3032,
+        "end": 3656
+      },
+      {
+        "field0": 3659,
+        "id": 4,
+        "start": 3656,
+        "size": 119700,
+        "end": 123356
+      },
+      {
+        "field0": 123360,
+        "id": 5,
+        "start": 123356,
+        "size": 0,
+        "end": 123356
+      },
+      {
+        "field0": 123361,
+        "id": 6,
+        "start": 123356,
+        "size": 5748,
+        "end": 129104
+      },
+      {
+        "field0": 129110,
+        "id": 7,
+        "start": 129104,
+        "size": 410466,
+        "end": 539570
+      }
+    ],
+    "cangjie_key_to_root_observed": {
+      "a": "日",
+      "b": "月",
+      "c": "金",
+      "d": "木",
+      "e": "水",
+      "f": "火",
+      "g": "土",
+      "h": "竹",
+      "i": "戈",
+      "j": "十",
+      "k": "大",
+      "l": "中",
+      "m": "一",
+      "n": "弓",
+      "o": "人",
+      "p": "心",
+      "q": "手",
+      "r": "口",
+      "s": "尸",
+      "t": "廿",
+      "u": "山",
+      "v": "女",
+      "w": "田",
+      "y": "卜"
+    },
+    "stats": {
+      "total_sec7_records": 38986,
+      "phrase_records": 25933,
+      "phrase_unique_words": 25909,
+      "single_char_records": 13053,
+      "single_char_unique_strings": 13053,
+      "phrase_rule_exact_reconstructed": 25932,
+      "phrase_rule_exceptions": [
+        {
+          "word": "這裏",
+          "code": "yymr",
+          "detail": "词中字符未收入单字表，编码按原表保留",
+          "chars": [
+            "這=yymr",
+            "裏=未收单字"
+          ]
+        }
+      ]
+    }
+  },
+  "shared_phrase_text_set_identical": true,
+  "shared_unique_words": 25909,
+  "phrase_code_rule": "按词中每字顺序依次拼接该字的完整编码前缀，直到总长达到预算（WinPho 6 键、WinCha 5 键）或字用完为止",
+  "phrase_code_rule_verified": {
+    "winpho": "25,933 / 25,933 条词组记录全部可由单字编码按预算规则重建",
+    "wincha": "25932 / 25933 条词组记录可精确重建；唯一例外为 這裏 → yymr（裏 未收入单字表）"
+  },
+  "rea_evidence": {
+    "winpho.ime_sha256": "21dcbe8201cebb218ddee924e0b2357e760a39b174703fcca102de6e675893f9",
+    "wincha.ime_sha256": "4901f075bc4859671bedade560999cb80cda9593191dd152b70485ed0dd3a9d2",
+    "FUN_10004e30_reads_sec1_and_sec6": "ev_7faa9cb48d0f15489e2b2cf5a44a0d56a01243b0ec5f3ef5d36bc9210fda729e",
+    "FUN_10009f80_maps_sec7_by_char": "ev_f5c4d8e846c1922b180d7326a77c8a7b188f3dca490fef394923a81f60df461d",
+    "FUN_1000a520_code_record_scan": "ev_13df37922b19f28a44c755eb42575cf5b35d406add67aae56535029d6039d9bc",
+    "FUN_10009530_reads_2byte_chars": "ev_3f8e433df7c0af03b6a4a2238b5a4399149bda58894fc7087f6840e58b0867f3",
+    "FUN_1000a160_lookup_and_candidates": "ev_ebfcd738447c6111ec79ff7cdb7da6fa307958983720522abb448391e1d8edae",
+    "FUN_1000a850_sec3_char_to_index": "ev_3e315e5c0c54c00b8425896ef8ecae66259a9d760e66df48414c03a74dca1f37",
+    "FUN_10005050_emb_user_dict": "ev_4b271c412f3210c6d6e2667f1b9fba10c20590ff39856e4937590515ca41c4fa",
+    "wincha_WINCHA.MB_string": "ev_2ee45e24bf998ba900b7f8e8f7b1345749e13fc9609a06e52ea91a38beeb7277"
+  }
+}

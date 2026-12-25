@@ -1,0 +1,16 @@
+原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。
+
+Windows, Windows 95 and Microsoft are trademarks of Microsoft Corporation.
+
+This repository contains NO Microsoft binary files, NO original Windows 95
+installation images, NO CAB archives, NO original Microsoft INF files, and NO
+download links to Microsoft software.
+
+Included here are only:
+1. Self-authored Python analysis scripts under scripts/.
+2. Self-authored reverse-engineering documentation (README.md and docs/).
+3. Text/TSV/JSON tables decoded by our scripts as research analysis results.
+
+If you run the scripts to reproduce the analysis, please use your own legally
+obtained installation media and keep extracted proprietary files local (they
+are excluded by .gitignore).
