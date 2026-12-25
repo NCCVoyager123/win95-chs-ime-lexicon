@@ -1,5 +1,7 @@
 # `.mb` 二进制格式与 `.ime` 反编译证据附录
 
+[中文](format-and-reversing.md) | [English](format-and-reversing.en.md)
+
 > 版权声明：原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。本文不包含微软可执行代码或完整反汇编导出，仅记录逆向分析得到的结构参数、地址定位与结论。
 
 分析样本：`winpho.mb`、`wincha.mb`、`winpho.ime`、`wincha.ime`（SHA-256 与字节数见主 `README.md` 第 2.3 节）。分析系统版本为 Windows 95 简体中文版 OSR1（Rev A / `4.00.951` 内核、基线 `4.00.950`），输入法模块版本 `4.0`（CAB 内时间戳 `1995-12-08`，LCID 2052）。分析工具为 Ghidra 12.2（经 REA 7.2.0 调用，反编译宿主为 macOS arm64）。
