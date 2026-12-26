@@ -1,0 +1,231 @@
+{
+  "scope": "CHS = Windows 95 简体中文版 OSR1 的 WinPho(繁体注音,E00B0804) / WinCha(繁体仓颉,E00A0804)；CHT = Windows 95 繁体中文版 RTM 的 PHON(注音,E0010404) / CHAJEI(倉頡,E0020404)",
+  "comparison_date_local": "2026-12-25",
+  "copyright_note": "原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。",
+  "conclusion": {
+    "lexicon_and_tables_same_origin": true,
+    "program_binaries_same_codebase": false,
+    "direction": "词库/码表数据同源且流向由 CHT（繁体母本）流向 CHS（简体重打包）：CHS 词组池是 CHT 有序联想流的精确前缀切片（前25,912条记录），CHS 仓颉单字表是 CHT 仓颉表的严格子集且同码组顺序100%一致；而 .ime 可执行程序框架为两套独立实现。"
+  },
+  "cangjie_single_char_table": {
+    "chs_unique_chars": 13053,
+    "cht_unique_chars": 13168,
+    "chs_subset_of_cht": true,
+    "shared_chars_code_identical_letters": 13053,
+    "shared_chars_code_identical_ratio": 1.0,
+    "distinct_codes_chs": 12520,
+    "distinct_codes_cht": 12635,
+    "chs_codes_missing_in_cht": 0,
+    "same_code_candidate_groups_matching_set_and_order": 12520,
+    "same_code_candidate_groups_total_in_chs": 12520,
+    "cht_extra_115_chars_composition": {
+      "han_7": [
+        "墻",
+        "嫺",
+        "恒",
+        "碁",
+        "粧",
+        "裏",
+        "銹"
+      ],
+      "symbols_108": 108,
+      "note": "这115个额外字符各自拥有CHS 12,520个编码之外的编码（12,635-12,520=115），未插入CHS既有同码组中，因此CHS的12,520个同码候选组集合与组内顺序与CHT完全一致"
+    },
+    "root_label_table_order_identical": true,
+    "root_label_table": "索引0=空(GBK两个空格/CHT全角空格)，1..23=日月金木水火土竹戈十大中一弓人心手口尸廿山女田，24=難(x)，25=卜(y)，26=Ｚ(z)"
+  },
+  "zhuyin_single_char_table": {
+    "chs_unique_chars": 13097,
+    "cht_unique_chars": 13083,
+    "cht_subset_of_chs": true,
+    "cht_only_chars": 0,
+    "chs_extra_14_chars": [
+      "凎",
+      "哖",
+      "夼",
+      "尕",
+      "榃",
+      "繌",
+      "舿",
+      "莰",
+      "蒏",
+      "迉",
+      "鞷",
+      "韕",
+      "兀(U+FA0C, Big5 C94A兼容字区经GBK映射)",
+      "嗀(U+FA0D, Big5兼容字区经GBK映射)"
+    ],
+    "shared_chars": 13083,
+    "identical_pronunciation_set_count": 13019,
+    "identical_pronunciation_set_ratio": 0.99514,
+    "shares_at_least_one_pronunciation_count": 13077,
+    "disjoint_pronunciation_chars_6": [
+      {
+        "char": "摻",
+        "chs": "ㄔㄢˉ",
+        "cht": "ㄕㄢˉ"
+      },
+      {
+        "char": "窣",
+        "chs": "ㄙㄨˋ",
+        "cht": "ㄘㄨˋ"
+      },
+      {
+        "char": "胺",
+        "chs": "ㄢˉ",
+        "cht": "ㄜˋ"
+      },
+      {
+        "char": "蔘",
+        "chs": "ㄕㄣˉ",
+        "cht": "ㄙㄣˉ"
+      },
+      {
+        "char": "陜",
+        "chs": "ㄒㄧㄚˊ",
+        "cht": "ㄕㄢˇ"
+      },
+      {
+        "char": "陝",
+        "chs": "ㄕㄢˇ",
+        "cht": "ㄒㄧㄚˊ"
+      }
+    ],
+    "non_identical_set_total_chars": 64,
+    "non_identical_breakdown": "58字为CHS比CHT多收录1～2个音（如「一」多收变调ㄧˊ/ㄧˋ、「們」多收轻声ㄇㄣ˙，体现大陆读音审订习惯），6字为读音完全不同（含陜/陝两岸注音对调）",
+    "chs_first_listed_eq_cht_primary_count": 12600,
+    "chs_first_listed_eq_cht_primary_ratio": 0.9631
+  },
+  "phrase_lexicon_lineage": {
+    "chs_unique_phrases": 25909,
+    "cht_unique_full_combos_H_plus_S": 44621,
+    "intersection_size": 25909,
+    "chs_subset_of_cht_full_combos_ratio": 1.0,
+    "chs_only_phrases_count": 0,
+    "cht_extra_full_combos_count": 18712,
+    "chs_first_char_in_cht_4018_heads_count": 25909,
+    "chs_first_char_in_cht_4018_heads_ratio": 1.0,
+    "exact_prefix_slice_proof": {
+      "heads_total_in_cht_lcptr_order": 4018,
+      "heads_1_to_1840_all_suffixes_kept": 1840,
+      "head_1841_partial": {
+        "char": "逐",
+        "kept_suffix_count": 11,
+        "total_suffix_count": 19,
+        "last_kept_word": "逐級",
+        "next_dropped_word": "逐字"
+      },
+      "heads_1842_to_4018_zero_kept": 2177,
+      "first_none_kept_head": "逕 (LCPTR第1842个头字)",
+      "cht_records_seq_1_to_25912_not_in_chs": 0,
+      "cht_records_seq_gt_25912_present_in_chs": 0,
+      "cht_seq_25912_end_u16_offset_in_lchphrase": 36169,
+      "cht_seq_25912_end_byte_offset_hex": "0x11A92",
+      "arithmetic_identity": "CHT前25,912条记录内含3组原表重复(拮据、狩獵、耽溺)，25,912-3=25,909唯一词 = CHS不重复词数"
+    },
+    "duplicates_analysis": {
+      "chs_duplicate_distinct_words": 24,
+      "chs_total_phrase_records": 25933,
+      "all_24_chs_duplicates_are_adjacent_records_same_code": true,
+      "overlap_with_cht_3_internal_duplicates": [
+        "拮据",
+        "狩獵",
+        "耽溺"
+      ],
+      "explanation": "CHS的3组重复直接继承自上游流前25,912条中的原有3组重复；其余21组为CHS编译成.mb生成编码记录时产生的相邻同码重复（24组在区段7中的两条记录原表索引差全部=1）"
+    },
+    "length_distributions": {
+      "shared_25909": {
+        "2": 19265,
+        "3": 3367,
+        "4": 3061,
+        "5": 133,
+        "6": 53,
+        "7": 23,
+        "8": 7
+      },
+      "cht_extra_18712": {
+        "2": 14314,
+        "3": 2372,
+        "4": 1907,
+        "5": 81,
+        "6": 23,
+        "7": 13,
+        "8": 2
+      }
+    }
+  },
+  "program_codebase_difference": {
+    "chs_text_16byte_chunk_containment_winpho_vs_cht_phon": "5 / 20,409 chunks (0.03%)",
+    "chs_wincha_vs_cht_chajei_16byte_containment": "4 / 19,250 chunks (0.02%)",
+    "chs_winpho_vs_chs_wincha_32byte_sliding_hit_ratio": "26.78% (同框架换表重编译)",
+    "cht_phon_vs_cht_uniime_16byte_containment": "11.30% (共享UNIIME框架模块)",
+    "chs_framework_evidence": {
+      "class_and_product_names": [
+        "MBIme",
+        "通用码表",
+        "ImeCompwinime",
+        "ImeCandwinime"
+      ],
+      "credits_string": "Microsoft 公司、北京中易电子公司合作开发",
+      "ui_strings": [
+        "手工造词",
+        "编码查询",
+        "词语输入",
+        "词语联想",
+        "逐渐提示",
+        "外码提示",
+        "用户词库"
+      ],
+      "format": ".mb (95.01, 7 sections, ASCII codes, GBK text), .emb user dictionary with cross-process handle sharing"
+    },
+    "cht_framework_evidence": {
+      "module": "UNIIME.DLL（通用輸入法 4.0 版，FileVersion 4.00.950）",
+      "ui_strings": [
+        "相關字詞功能(&P)",
+        "鍵盤對應選擇：標準/倚天/IBM/精業",
+        "查詢組字字根"
+      ],
+      "format": ".tbl raw arrays mapped by filename via CreateFileMappingA, LCPTR/LCPHRASE association in UNIIME.DLL"
+    },
+    "build_timestamps_utc": {
+      "cht_phon_ime": "1995-09-25 22:21:25",
+      "cht_chajei_ime": "1995-09-25 22:27:18",
+      "chs_winpho_ime": "1995-12-01 15:14:51",
+      "chs_wincha_ime": "1995-12-01 15:35:52",
+      "interval": "CHS .ime 编译时间比 CHT 晚约 67 天"
+    }
+  },
+  "files_in_this_folder": [
+    "zhuyin_char_compare.tsv (全部 CHS∪CHT 13,097 字注音编码集合逐字对照)",
+    "cangjie_char_compare.tsv (全部 13,168 字仓颉字母码与字根逐字对照)",
+    "shared_phrases_chs_and_cht_full.txt (25,909 个共有词组，即CHS全部不重复词组)",
+    "cht_only_full_combos_not_in_chs.txt (CHT有而CHS未收的18,712个组合，按CHT原表顺序)",
+    "report.json",
+    "README.md"
+  ],
+  "review_adjustments_applied": [
+    "前缀切片精确关系仅针对唯一词文本集合；原始记录多重集合为 CHS 25,933 条 = CHT 前 25,912 条 + 21 个额外重复副本，重复产生阶段存在两种不可分辨模型",
+    "U+FA0C / U+FA0D 的 CP950 编码分别为 C94A 和 DDFC（CP950/Big5 用户自定义区码位），Unicode 码位属于兼容表意文字区；Big5→GBK 转换说与数据相容但非仅凭编解码可证",
+    ".text 16 字节块采样对口径敏感：5/20,409≈0.0245%、4/20,422≈0.0196%（按全部字节偏移建集合则为6和7），只能排除简单同机器码换表，不证明源码零共享",
+    "数据流向：CHS 词集等于 CHT 有序联想流前 25,912 条的唯一组合集；支持共同上游母表，CHS 取前段；结合较早 PE 链接时间 CHT 资料先用较合理，但不严格排除共同上游分别生成",
+    "仓颉 x/y/z 映射获代码级确认（DAT_10017590 虚拟键 A..Z 索引经 FUN_10002a30 查 DAT_100227b8 标签表：X→34→難，Y→35→卜，Z→36→Ｚ）"
+  ],
+  "independent_review": "review_k3_1.md（位于 docs/ 目录）",
+  "chs_rtm_timeline_addendum": {
+    "chs_rtm_media": "Windows 95 简体中文版 RTM（4.00.950，光盘卷标 WINDOWS95_CHS）",
+    "chs_rtm_8_ime_files_identical_to_osr1": true,
+    "winpho_ime_pe_link_utc": "1995-12-01 15:14:51",
+    "wincha_ime_pe_link_utc": "1995-12-01 15:35:52",
+    "same_day_simp_ime_links_utc": {
+      "winabc.ime": "1995-12-01 06:20:53",
+      "winpy.ime": "1995-12-01 12:20:51",
+      "winsp.ime": "1995-12-01 15:16:06",
+      "winzm.ime": "1995-12-01 15:16:54"
+    },
+    "kernel32_chs_rtm_version_and_link": "4.00.950, 414,720 bytes, PE link 1995-12-02 08:15:22 UTC",
+    "readme_setup_date_text": "1995 年 12 月",
+    "cht_phon_link_utc": "1995-09-25 22:21:25",
+    "chs_minus_cht_interval": "66 天 16:53:26（约 66.70 天）"
+  }
+}

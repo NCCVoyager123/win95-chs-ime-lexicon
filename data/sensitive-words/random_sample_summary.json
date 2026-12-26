@@ -1,0 +1,28 @@
+{
+  "subset_meaning": "简体版复用的词库（winpho.mb 多字词 25,909 个）中的均匀随机抽样",
+  "random_seed": 1995,
+  "sample_target_size": 3000,
+  "sample_analyzed_count": 2306,
+  "sample_label_counts": {
+    "normal": 2158,
+    "sensitive": 148
+  },
+  "sample_flagged_count": 148,
+  "sample_flagged_pct": 6.418,
+  "sample_flagged_category_counts": {
+    "insult": 75,
+    "political": 38,
+    "fraud": 19,
+    "porn": 10,
+    "threat": 6
+  },
+  "sample_flagged_confidence_bands": {
+    "ge_0_9": 75,
+    "0_7_to_0_9": 73,
+    "lt_0_7": 0
+  },
+  "api_calls_this_sample_run": 98,
+  "credits_charged_this_sample_run": 228,
+  "monthly_quota_remaining_last_seen": 10,
+  "elapsed_seconds": 877.8
+}

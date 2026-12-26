@@ -1,0 +1,60 @@
+{
+  "coverage_pct": 100.0,
+  "total_unique_chs_phrases": 25909,
+  "subset_lineage": "CHS 多字词集与 CHT 联想流前 25,912 条记录的唯一 (前字+后缀) 组合集完全相等（CHS 独有词 = 0）",
+  "label_counts": {
+    "normal": 24216,
+    "sensitive": 1693
+  },
+  "sensitive_total_by_label": 1693,
+  "sensitive_pct_by_label": 6.53,
+  "flagged_category_counts_by_label": {
+    "insult": 745,
+    "political": 541,
+    "fraud": 222,
+    "threat": 87,
+    "porn": 98
+  },
+  "flagged_category_pct_of_all": {
+    "insult": 2.88,
+    "political": 2.09,
+    "fraud": 0.86,
+    "threat": 0.34,
+    "porn": 0.38
+  },
+  "political_label_and_category_identical": true,
+  "political_unique_count": 541,
+  "political_pct_of_all": 2.09,
+  "political_confidence_bands": {
+    "ge_0_9": 526,
+    "0_7_to_0_9": 15
+  },
+  "sensitive_confidence_bands": {
+    "ge_0_9": 1003,
+    "0_7_to_0_9": 690
+  },
+  "note_on_label_vs_category": "按核心字段 label 统计为 1693；其中 label=normal 且 category 非 safe 的词有 9 个（另有 3 个 category=normal 的记录）。政治类在两种口径下均为 541 个且集合完全相同。",
+  "random_sample_crosscheck": {
+    "seed": 1995,
+    "target_sample_size": 3000,
+    "analyzed_in_sample": 2306,
+    "sensitive_sample_pct": 6.418,
+    "sensitive_95pct_ci": [
+      5.49,
+      7.49
+    ],
+    "political_sample_pct": 1.65,
+    "political_95pct_ci": [
+      1.2,
+      2.25
+    ],
+    "full_truth_within_both_95pct_cis": true
+  },
+  "api_and_credits": {
+    "endpoint": "POST https://uapis.cn/api/v1/sensitive-word/analyze",
+    "account_free_monthly_credits": 3500,
+    "remaining_free_credits_after_all_runs_approx": 656,
+    "paid_balance_used_cents": 0,
+    "note": "服务端对超时未回包请求也在账户侧扣除积分，因此账户额度实际下降幅度大于已收到响应头标称扣费之和。全量复现时建议使用小批次（如每批15词）以减少超时和重复扣费。"
+  }
+}

@@ -61,3 +61,8 @@ extracted/
 cabs/
 local_work/
 data_regen/
+
+# Additional binary debug artifacts
+*.pdb
+*.dmp
+local_work/sensitive_scan/

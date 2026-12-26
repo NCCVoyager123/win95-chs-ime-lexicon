@@ -163,13 +163,22 @@ The 41-character valid first-key alphabet stored in Section 1 is `,-./0123456789
 │   ├── wincha_words_unique.tsv        # 25,909 deduplicated WinCha phrases
 │   ├── wincha_words.txt               # Deduplicated WinCha phrases (format: code SPACE phrase)
 │   ├── wincha_single_chars.tsv        # 13,053 single-character WinCha codes
-│   └── report.json                    # Machine-readable stats, section offsets, keymaps, SHA-256, Evidence IDs
+│   ├── report.json                    # Machine-readable stats, section offsets, keymaps, SHA-256, Evidence IDs
+│   ├── chs-cht-compare/               # Follow-up 1: CHS vs. CHT IME lineage comparison data (plain text)
+│   └── sensitive-words/               # Follow-up 2: full-coverage sensitive-word API analysis results (plain text)
 ├── docs/
 │   ├── format-and-reversing.md        # Chinese binary format & decompilation appendix
-│   └── format-and-reversing.en.md     # English binary format & decompilation appendix
+│   ├── format-and-reversing.en.md     # English binary format & decompilation appendix
+│   ├── chs-cht-comparison.md          # CHS vs. CHT IME version, mechanism & lineage comparison (Chinese)
+│   ├── chs-cht-comparison.en.md       # CHS vs. CHT IME comparison (English)
+│   ├── independent-review-k3-1.md     # Independent second-model (K3.1 Pro) audit report from raw binaries
+│   ├── sensitive-words-analysis.md    # Full sensitive-word API analysis report (Chinese)
+│   └── sensitive-words-analysis.en.md # Sensitive-word analysis report (English)
 └── scripts/
     ├── extract_fat12_cab.py           # Read-only extraction of .cab files from FAT12 floppy images (stdlib only)
-    └── decompile_mb_lexicon.py        # .mb lexicon decoder (with structural assertions & rule replay)
+    ├── decompile_mb_lexicon.py        # CHS .mb lexicon decoder (with structural assertions & rule replay)
+    ├── decompile_tw_lexicons.py       # CHT .tbl and LCPHRASE prediction-table decoder
+    └── check_sensitive_api.py         # Resumable budget-guarded sensitive-word API script (key via env var only)
 ```
 
 All `.tsv` files use **UTF-8 with BOM** so spreadsheet applications such as Microsoft Excel render Traditional Chinese correctly without manual import settings. Column “原表记录索引” (`Original record index`) is the 0-based record position in the Section 7 stream and can be traced directly back to the source binary.
@@ -217,3 +226,54 @@ Our `.gitignore` blocks all common Windows binaries, floppy images, CAB archives
 ## 6. Methodology
 
 Analysis combined PE version resource / import / export inspection, FAT12 filesystem parsing, `cabextract` unpacking, and static decompilation using Ghidra 12.2 (driven via REA 7.2.0 on macOS arm64) to identify how `.ime` DLLs read `.mb`. Findings were cross-checked with an independent pure-Python parser over the complete byte streams. Decompiler output is pseudocode (not original source code); field meanings were verified by byte-boundary assertions and full-record replay. Function addresses, Evidence IDs, and detailed structures are documented in [`docs/format-and-reversing.en.md`](docs/format-and-reversing.en.md).
+
+---
+
+## 7. Follow-up Study 1: Comparison and Lexicon Lineage of CHS and CHT Input Methods
+
+> **原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。**
+>
+> **English translation:** The original software is copyrighted by Microsoft Corporation. This repository contains only personal research analysis results and does not provide software downloads.
+
+In addition to the original OSR1 floppy sample, we analyzed the Traditional IMEs in **CHS RTM CD-ROM (`4.00.950`)** and **CHT RTM CD-ROM (Traditional Chinese `4.00.950`)**. Full details are in **[`docs/chs-cht-comparison.en.md`](docs/chs-cht-comparison.en.md)** (Chinese: [`chs-cht-comparison.md`](docs/chs-cht-comparison.md)), alongside an archived independent audit from raw binaries by a second model (K3.1 Pro): **[`docs/independent-review-k3-1.md`](docs/independent-review-k3-1.md)**.
+
+Key findings (all audit corrections incorporated):
+
+1. **Identical CHS Traditional IME files in RTM and OSR1**: All 8 Traditional IME files (`.ime`, `.mb`, `.hlp`, `.cnt`) in CHS RTM CD-ROM have SHA-256 hashes byte-identical to CHS OSR1 floppy originals. They linked on **`1995-12-01`** (`winpho.ime` at `15:14:51 UTC`, `wincha.ime` at `15:35:52 UTC`), in the same build wave as CHS's native Simplified IMEs on that disc — about **66.70 days** after CHT's native Zhuyin module (`1995-09-25`).
+2. **Cangjie tables**: All **13,053** CHS characters are contained in CHT's **13,168** characters, with **100%** identical codes and **100%** identical candidate sets and ordering across **12,520** code groups. CHT's 115 extra characters form 115 extra codes that do not mix into existing CHS groups.
+3. **Zhuyin tables**: All **13,083** CHT characters are contained in CHS's **13,097** characters; **99.51% (13,019)** of shared characters have identical pronunciation sets. The 64 exceptions split into **58 strict supersets in CHS** (extra sandhi/neutral-tone readings reflecting mainland pronunciation standards) and **6 completely disjoint sets**.
+4. **Phrase lineage**: All **25,909** unique CHS multi-word phrases occur in CHT's lexicon (**CHS-only phrases = 0**). Specifically, **CHS's unique word set equals the unique combination set of the first 25,912 records of CHT's ordered prediction stream** (first 1,840 head groups fully kept, head #1,841 `逐` kept up to its 11th suffix `逐級`, and zero suffixes from head #1,842 `逕` onward). At raw-record multiset level, CHS's 25,933 records equal those 25,912 records plus 21 extra duplicate copies (two indistinguishable origin models are documented honestly).
+5. **Same underlying master data, different usage and shells**: CHT uses Big5 `LCPTR`/`LCPHRASE` tables for **per-character next-word prediction** via Microsoft Taiwan's `UNIIME.DLL`. CHS converted that leading slice to GBK, computed phrase codes under its budget rule, and packed them into `.mb` on the Microsoft–Zhongyi `MBIme` framework for **typing whole phrases by code** (plus a text-prefix `词语联想` mode).
+6. **Rigorous directionality note**: Shipped files strictly prove the subset/prefix relationships and common master origin. CHT's earlier PE link timestamps make "CHS reused existing CHT or common-upstream material" the more plausible account, but **parallel generation from one common ordered master cannot be strictly ruled out** from binaries alone.
+
+Supporting tables are in `data/chs-cht-compare/`, and `scripts/decompile_tw_lexicons.py` reproduces CHT `.tbl` decoding from your own legally extracted local files.
+
+## 8. Follow-up Study 2: Full-Coverage Sensitive-Word API Analysis of CHS Phrases
+
+> **原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。**
+>
+> **English translation:** The original software is copyrighted by Microsoft Corporation. This repository contains only personal research analysis results and does not provide software downloads.
+
+Full report: **[`docs/sensitive-words-analysis.en.md`](docs/sensitive-words-analysis.en.md)** (Chinese: [`sensitive-words-analysis.md`](docs/sensitive-words-analysis.md)).
+
+Because CHS has **zero phrases absent from CHT**, there was no CHS-only subset to scan. Instead, we called a third-party moderation API (uapis.cn `sensitive-word/analyze`) on **all 25,909** CHS multi-word phrases and achieved **100% coverage**:
+
+| Label / category (primary field `label`) | Count | Share |
+| --- | --- | --- |
+| Normal (`normal`) | 24,216 | 93.47% |
+| **Sensitive total (`sensitive`)** | **1,693** | **6.53%** |
+| ├ `insult` (abuse) | 745 | 2.88% |
+| ├ **`political` (political)** | **541** | **2.09%** |
+| ├ `fraud` (fraud) | 222 | 0.86% |
+| ├ `porn` (adult) | 98 | 0.38% |
+| └ `threat` (threat) | 87 | 0.34% |
+
+- **High-confidence political hits**: **526 of the 541 political phrases (97.23%)** have confidence ≥ 0.9 (only 15 fall in 0.7–0.9). Filtering by `label` or by `category` gives the exact same 541 phrases. Non-political categories (especially `insult`) are prone to model false positives and should be reviewed manually.
+- **Random-sample cross-check**: Our earlier random sample of 2,306 phrases produced 95% confidence intervals (sensitive 5.49%–7.49%, political 1.20%–2.25%) that both contain the final full-coverage figures (6.53%, 2.09%).
+- **Complete analysis artifacts** in `data/sensitive-words/`:
+  - `political_sensitive_words_only.txt` (**541 political phrases, plain list**)
+  - `political_sensitive_all.tsv` (**541 political phrases with codes and confidence**)
+  - `full_sensitive_hits.tsv` (all 1,693 sensitive hits)
+  - `full_results_all.tsv` (all 25,909 per-phrase labels)
+  - Full random-sample stage table (`random_sample_results.tsv`) and summary JSON
+- **Security and reproduction**: All outputs are research-generated text labels with no Microsoft binaries. `scripts/check_sensitive_api.py` reads the API key **only from environment variable `UAPI_KEY`** (**no API key is present anywhere in this repository**), defaults to 15-phrase batches to avoid timeout/partial-billing issues, checkpoints every returned result immediately for resumability, and enforces credit/quota guards.

@@ -153,12 +153,22 @@
 │   ├── wincha_words_unique.tsv        # 25,909 个去重仓颉词组
 │   ├── wincha_words.txt               # 去重仓颉词组纯文本（格式：编码 空格 词组）
 │   ├── wincha_single_chars.tsv        # 13,053 个单字仓颉码
-│   └── report.json                    # 机器可读统计、区段偏移、键位映射、SHA-256 与 Evidence ID
+│   ├── report.json                    # 机器可读统计、区段偏移、键位映射、SHA-256 与 Evidence ID
+│   ├── chs-cht-compare/               # 扩展研究一：CHS 与 CHT 输入法同源比对数据（纯文本 TSV/TXT/JSON）
+│   └── sensitive-words/               # 扩展研究二：CHS 词库敏感词全量 API 检测结果（纯文本 TSV/TXT/JSON）
 ├── docs/
-│   └── format-and-reversing.md        # .mb 二进制结构、.ime 反编译证据与函数地址附录
+│   ├── format-and-reversing.md        # .mb 二进制结构、.ime 反编译证据与函数地址附录
+│   ├── format-and-reversing.en.md     # English format and reversing appendix
+│   ├── chs-cht-comparison.md          # CHS 与 CHT 输入法版本、机制、词库来源对比（中文）
+│   ├── chs-cht-comparison.en.md       # CHS 与 CHT 输入法对比（英文）
+│   ├── independent-review-k3-1.md     # 独立模型（K3.1 Pro）对同源比对的原始二进制复核报告
+│   ├── sensitive-words-analysis.md    # CHS 词库敏感词全量 API 检测报告（中文）
+│   └── sensitive-words-analysis.en.md # 敏感词检测报告（英文）
 └── scripts/
     ├── extract_fat12_cab.py           # 从自有 FAT12 软盘镜像只读提取 .cab（纯 Python 标准库）
-    └── decompile_mb_lexicon.py        # .mb 词库解析器（带结构断言与编码规则回放验证）
+    ├── decompile_mb_lexicon.py        # CHS .mb 词库解析器（带结构断言与编码规则回放验证）
+    ├── decompile_tw_lexicons.py       # CHT 繁体注音/仓颉 .tbl 与 LCPHRASE 联想库解析器
+    └── check_sensitive_api.py         # 敏感词 API 复现脚本（断点续跑、小批省积分、环境变量读 Key）
 ```
 
 所有 `.tsv` 文件均为 **UTF-8 with BOM**，可直接用 Excel 打开而不会出现繁体中文乱码。“原表记录索引”列是区段 7 内从 `0` 开始的原始记录序号，可回溯到原文件的精确位置。
@@ -187,3 +197,50 @@ python3 scripts/decompile_mb_lexicon.py --input-dir ./local_work/extracted --out
 ## 6. 分析与证据方法说明
 
 本研究使用 PE 版本资源/导入/导出读取、FAT12 文件系统解析、Microsoft CAB 解压工具 `cabextract`、以及 REA（Reverse Engineer Anything）驱动的 Ghidra 12.2 静态反编译定位读取 `.mb` 的代码逻辑，再用独立 Python 脚本对全量字节流进行交叉验证。静态反编译给出的是伪代码（非原始源代码），词表字段含义均经过字节级边界断言与全量记录重放验证。详细函数地址、Evidence ID 与结构说明见 [`docs/format-and-reversing.md`](docs/format-and-reversing.md)。
+
+---
+
+## 7. 扩展研究一：简体版（CHS）与繁体版（CHT）输入法对比及词库来源关系
+
+> **原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。**
+
+除原 OSR1 软盘样本外，本研究新增分析了 **CHS RTM 光盘版（`4.00.950`）** 与 **CHT RTM 光盘版（繁体中文版 `4.00.950`）** 的原生注音与仓颉输入法。详细论证见文档 **[`docs/chs-cht-comparison.md`](docs/chs-cht-comparison.md)**（英文版：[`chs-cht-comparison.en.md`](docs/chs-cht-comparison.en.md)），另有独立的原始二进制复核报告 **[`docs/independent-review-k3-1.md`](docs/independent-review-k3-1.md)**。
+
+核心结论（经第三方模型 K3.1 Pro 从原始字节独立复核，采纳其全部修正）：
+
+1. **CHS RTM 与 CHS OSR1 的繁体输入法文件逐字节相同**：CHS RTM 光盘里的 8 个输入法文件（`.ime`、`.mb`、`.hlp`、`.cnt`）与 OSR1 软盘版原件 **SHA-256 完全一致**。它们链接于 **`1995-12-01`**（`winpho.ime` `15:14:51 UTC`，`wincha.ime` `15:35:52 UTC`），与同光盘简体双拼、郑码、全拼、智能ABC属同一构建日批次，比 CHT 原生注音（`1995-09-25` 链接）晚约 **66.70 天**。
+2. **仓颉单字表**：CHS 的 **13,053** 个字全部包含在 CHT 的 **13,168** 字内，共有字编码 **100% 相同**，**12,520** 个同码组的候选字集合与先后顺序 **100% 一致**。CHT 多出的 115 字（7 汉字 + 108 符号）是 115 个不混入既有组的额外编码。
+3. **注音单字表**：CHT 的 **13,083** 个字符全部包含在 CHS 的 **13,097** 字内；共有字 **99.51%（13,019）** 读音集合完全相同。其余 64 个差异字严格为 **58 个 CHS 多收读音的严格超集**（体现大陆变调/轻声审音习惯）+ **6 个完全不相交**（含两岸标准音不同的字）。
+4. **多字词来源关系**：CHS 的 **25,909** 个不重复多字词 **100% 能在 CHT 联想词库中找到（CHS 独有词 = 0）**。精确地说，**CHS 唯一词文本集合等于 CHT 有序联想流前 25,912 条记录的唯一组合集合**（前 1,840 组全收，第 1,841 组“逐”收到第 11 个后缀“逐級”为止，其后 2,177 组全不收）。原始条目数上 CHS 为 `25,933 = 25,912 + 21 个额外重复副本`；这 21 个副本在哪一步产生存在两种不可分辨模型（已在文档中如实说明）。
+5. **同一底稿、两种用法、两套外壳**：CHT 用 Big5 的 `LCPTR`/`LCPHRASE` 表做“打完一个字后的后续词联想”（由微软台湾 `UNIIME.DLL` 提供）；CHS 把这批词转成 GBK 并按规则重算词组编码装入 `.mb`，用于**按编码打词组**（外加复用该词库的“词语联想”开关），程序为微软与北京中易合作的 `MBIme` 框架。
+6. **方向性严谨表述**：数据严格证明词集与码表的包含/同源关系；结合较早的 PE 链接时间，“CHS 利用既有 CHT 或共同上游资料并截取前段”是较合理简洁的解释，但“共同上游按同一顺序分别生成两边数据”也不能仅凭成品二进制严格排除。
+
+相关数据在 `data/chs-cht-compare/`（逐字注音/仓颉对照 TSV、共有与 CHT 独有组合清单、机器可读汇总 JSON），可用 `scripts/decompile_tw_lexicons.py` 配合你自己合法提取的繁体版 `.tbl` 文件复现。
+
+## 8. 扩展研究二：CHS 繁体输入法词库的敏感词全量 API 检测
+
+> **原始软件版权归微软所有，本仓库仅包含个人研究分析成果，不提供软件下载。**
+
+详细说明见 **[`docs/sensitive-words-analysis.md`](docs/sensitive-words-analysis.md)**（英文版：[`sensitive-words-analysis.en.md`](docs/sensitive-words-analysis.en.md)）。
+
+由于 CHS 相对 CHT 的**独有词为 0**，不存在“CHS 独有词”子集需要单独检测；我们对简体版复用的全部 **25,909** 个多字词调用第三方文本审核 API（uapis.cn `sensitive-word/analyze`）完成了 **100% 全量覆盖**检测：
+
+| 判定 / 分类（核心口径 `label`） | 数量 | 占比 |
+| --- | --- | --- |
+| 正常 `normal` | 24,216 | 93.47% |
+| **敏感合计 `sensitive`** | **1,693** | **6.53%** |
+| ├ 辱骂类 `insult` | 745 | 2.88% |
+| ├ **政治敏感 `political`** | **541** | **2.09%** |
+| ├ 欺诈类 `fraud` | 222 | 0.86% |
+| ├ 色情类 `porn` | 98 | 0.38% |
+| └ 威胁类 `threat` | 87 | 0.34% |
+
+- **政治敏感词置信度高**：541 个政治类词中 **526 个（97.23%）置信度 ≥ 0.9**（仅 15 个在 0.7～0.9），且按 `label` 与按 `category` 筛出的政治词集完全相同。其余类别（尤其 `insult`）可能存在模型误报，请人工复核。
+- **交叉验证吻合**：早期随机抽样（2,306 个随机样本）给出的 95% 置信区间（敏感 5.49%～7.49%、政治 1.20%～2.25%）完整包含了后续全量真值（6.53%、2.09%）。
+- **完整分析文件**：全部结果在 `data/sensitive-words/` 中，包括：
+  - `political_sensitive_words_only.txt`：**541 个政治敏感词纯列表**
+  - `political_sensitive_all.tsv`：**541 个政治敏感词明细（含注音码与置信度）**
+  - `full_sensitive_hits.tsv`：全部 1,693 个敏感命中明细
+  - `full_results_all.tsv`：全部 25,909 词完整标签结果
+  - 随机抽样阶段完整结果 `random_sample_results.tsv` 与汇总 JSON
+- **安全与复现**：所有结果仅为本地研究产生的文本标签，不含微软二进制。复现脚本 `scripts/check_sensitive_api.py` 只从环境变量 `UAPI_KEY` 读取 Key（**本仓库不含任何 API Key**），默认小批（15 词）防超时截断计费、返回即落盘断点续跑、积分双保险上限。
